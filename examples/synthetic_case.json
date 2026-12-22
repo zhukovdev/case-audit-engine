@@ -1,0 +1,54 @@
+{
+  "_comment": "FULLY FICTIONAL demo case. Every name, number and amount is invented.",
+  "case_id": "SYNTH-001",
+  "debtor": "ООО «Альфа» (вымышленное)",
+  "as_of_date": "2026-06-30",
+  "initial_principal": "10000000.00",
+  "warn_days": 90,
+  "reconciliation": {
+    "anchor_date": "2024-01-31",
+    "remaining_principal": "9249000.00"
+  },
+  "payments": [
+    {"date": "2023-03-15", "amount": "500000.00", "channel": "bank", "doc_ref": "SYN-PAY-001"},
+    {"date": "2023-09-20", "amount": "250000.00", "channel": "bank", "doc_ref": "SYN-PAY-002"},
+    {"date": "2024-05-10", "amount": "125000.50", "channel": "direct", "doc_ref": "SYN-PAY-003"}
+  ],
+  "payment_modes": {
+    "primary": "anchored",
+    "modes": {
+      "as_recorded": {"channels": null, "use_anchor": false, "include_post_anchor": true},
+      "bank_only": {"channels": ["bank"], "use_anchor": false, "include_post_anchor": true},
+      "anchored": {"channels": null, "use_anchor": true, "include_post_anchor": true}
+    }
+  },
+  "scenarios": {
+    "limitation_years": 3,
+    "extended_start": "2022-10-02",
+    "discount_percent": ["30", "40", "50"],
+    "cpi": {
+      "first_year": 2020,
+      "forecast_current_year_pct": ["6.5", "7.3"],
+      "pro_rate_current_year": true
+    }
+  },
+  "writs": [
+    {
+      "writ_id": "SYN-WRIT-1",
+      "case_ref": "SYN-1/2021",
+      "force_date": "2021-03-10",
+      "principal": "0.00",
+      "interest": "300000.00",
+      "costs": "10000.00"
+    },
+    {
+      "writ_id": "SYN-WRIT-2",
+      "case_ref": "SYN-2/2023",
+      "force_date": "2023-08-15",
+      "last_return_date": "2024-01-31",
+      "principal": "10000000.00",
+      "interest": "0.00",
+      "costs": "0.00"
+    }
+  ]
+}
