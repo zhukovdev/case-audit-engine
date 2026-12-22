@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "case-audit-engine"
+version = "0.1.0"
+description = "Evidence vault, verification gate and deterministic legal math core for case audits"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+parsers = ["PyMuPDF", "python-docx", "openpyxl"]
+dev = ["ruff", "mypy", "pytest"]
+
+[project.scripts]
+case-audit-calc = "case_audit.legal_math:main"
+case-audit-vault = "case_audit.vault:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP006", "UP007"]
+ignore = ["UP006", "UP007"]  # keep typing.List/Optional: py39 runtime-safe style
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+mypy_path = "src"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["fitz", "docx", "openpyxl"]
+ignore_missing_imports = true

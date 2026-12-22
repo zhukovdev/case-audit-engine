@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "description": "Rosstat annual consumer price index, percent growth December-to-December (public reference data).",
+    "source": "https://rosstat.gov.ru/statistics/price",
+    "verification": "Re-check against Rosstat before any legal use; Art. 183 APK RF indexation is normally computed from the monthly CPI series, the annual chain is an estimate.",
+    "format": "annual_cpi_percent maps year -> percent growth as a decimal string."
+  },
+  "annual_cpi_percent": {
+    "2020": "4.91",
+    "2021": "8.39",
+    "2022": "11.94",
+    "2023": "7.42",
+    "2024": "9.52",
+    "2025": "5.59"
+  }
+}
